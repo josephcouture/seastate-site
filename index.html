@@ -149,6 +149,7 @@ form .trap{display:none}
 .status form .said{font-size:17px;font-weight:600;color:var(--ink)}
 .status form .said:empty{display:none}
 .status form .said.bad{color:#b3261e}
+.status form :is(input,textarea)+.said{margin:-10px 0 18px}
 footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px;line-height:1.55;color:#dbe6ee}
 .status footer p{font-size:14px;line-height:1.55;margin:0;max-width:96ch}
 
@@ -322,14 +323,22 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
   }
   // Contact form: Web3Forms emails the message on. Its key is public by design and only identifies the inbox.
   const form = document.getElementById('form'), said = document.getElementById('said'), send = form.querySelector('button');
-  const say = (text, bad) => { said.textContent = text; said.classList.toggle('bad', !!bad); if (text) said.scrollIntoView({ block: 'nearest' }); };
+  // The result shows under the button; a problem with one field shows under that field, so both fit on a short screen.
+  // Both jump there: a smooth scroll is sometimes dropped, which leaves the message off screen.
+  const say = (text, bad, field) => {
+    form.querySelector('[aria-describedby]')?.removeAttribute('aria-describedby');
+    (field || send).after(said);
+    said.textContent = text; said.classList.toggle('bad', !!bad);
+    if (field) { field.setAttribute('aria-describedby', 'said'); field.focus({ preventScroll: true }); field.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+    else if (text) said.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  };
   let busy = false;   // the button stays focusable while sending, so keyboard users keep their place
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (busy) return;
     for (const f of [form.elements.name, form.elements.message]) {
       f.value = f.value.trim();
-      if (!f.value) { say(f.id === 'name' ? 'Add your name, then send it again.' : 'Write a message, then send it again.', true); f.focus(); return; }
+      if (!f.value) { say(f.id === 'name' ? 'Add your name, then send it again.' : 'Write a message, then send it again.', true, f); return; }
     }
     busy = true; send.setAttribute('aria-disabled', 'true'); send.textContent = 'Sending…'; say('');
     try {
