@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://api.web3forms.com https://cloudflareinsights.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'">
 <title>Sea State cyber range</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Sea State is a virtual offshore wind farm where teams practice cyberattacks, defense and recovery. In development.">
@@ -240,7 +241,7 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
           <p>The Industroyer malware used the same protocol against Ukraine’s grid in 2016 and 2022. Sea State simulates actual attacks, and extrapolates others, like this one, from real-life events.</p>
         </div>
       </div>
-      <figure class="shot"><a href="assets/attack-terminal.webp"><img src="assets/attack-terminal.webp" width="1610" height="890" loading="lazy" alt="Attacker’s terminal listing confirmed stop commands, ending with: 45 of 45 confirmed over one association in 0.11 seconds. The network address is covered."></a></figure>
+      <figure class="shot"><a href="assets/attack-terminal.webp"><img src="assets/attack-terminal.webp" width="1572" height="778" loading="lazy" alt="Attacker’s terminal listing confirmed stop commands, ending with: 45 of 45 confirmed over one association in 0.11 seconds. The network address is covered."></a></figure>
     </div>
     <div class="bars">
       <div><span>What the wind allowed</span><b>322.1 MW</b><i></i></div>
@@ -260,7 +261,7 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
     <h2>One reset, and every turbine is back</h2>
     <p class="lede">A reset returns the turbines, protection settings and setpoints to where they started. Teams can break the farm, study what happened, and go again from the same baseline. The Windows machines are restored separately, from snapshots.</p>
     <figure><div class="shot wide"><a href="assets/reset-farm.webp"><img src="assets/reset-farm.webp" width="1800" height="513" loading="lazy" alt="Spectator view: 339.6 megawatts, 50 of 50 turbines generating, and an event feed listing turbines generating again"></a></div>
-    <figcaption>The spectator view once this attack was undone: 50 of 50 generating.</figcaption><p class="hint">Swipe the picture sideways to see the event feed.</p></figure>
+    <figcaption>The spectator view after this attack’s own undo, not a full reset: 50 of 50 generating.</figcaption><p class="hint">Swipe the picture sideways to see the event feed.</p></figure>
   </div>
 </section>
 
@@ -302,55 +303,13 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
         <textarea id="message" name="message" rows="5" maxlength="5000" required></textarea>
         <button>Send message</button>
         <p class="said" id="said" role="status"></p>
-        <p class="note">Your message goes to the developer of Sea State, who uses it only to reply to you. Web3Forms delivers it and keeps a copy, with your IP address. To have yours deleted, send another message asking for that.</p>
+        <p class="note">Your message goes to the developer of Sea State, who uses it only to reply to you. Web3Forms delivers it and keeps a copy, with your IP address, for up to three years. To have yours deleted, send another message asking for that.</p>
       </form>
     </div>
     <footer><p>© 2026 Sea State. The wind farms it simulates are fictional. CISA and other names are used only to describe what Sea State models or draws on, and don’t imply affiliation or endorsement. This site counts visits with Cloudflare Web Analytics, which sets no cookies.</p></footer>
   </div>
 </section>
 
-<script>
-{
-  const v = document.getElementById('video');
-  // Visit counter: Cloudflare Web Analytics, on the real site only. The token is public by design.
-  const token = 'cba69979a77148e7b27be47839631005';
-  if (/^(www\.)?seastatecyber\.com$/.test(location.hostname)) {
-    const s = document.createElement('script');
-    s.type = 'module';
-    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-    s.dataset.cfBeacon = JSON.stringify({ token });
-    document.head.append(s);
-  }
-  // Contact form: Web3Forms emails the message on. Its key is public by design and only identifies the inbox.
-  const form = document.getElementById('form'), said = document.getElementById('said'), send = form.querySelector('button');
-  // The result shows under the button; a problem with one field shows under that field, so both fit on a short screen.
-  // Both jump there: a smooth scroll is sometimes dropped, which leaves the message off screen.
-  const say = (text, bad, field) => {
-    form.querySelector('[aria-describedby]')?.removeAttribute('aria-describedby');
-    (field || send).after(said);
-    said.textContent = text; said.classList.toggle('bad', !!bad);
-    if (field) { field.setAttribute('aria-describedby', 'said'); field.focus({ preventScroll: true }); field.scrollIntoView({ block: 'center', behavior: 'instant' }); }
-    else if (text) said.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-  };
-  let busy = false;   // the button stays focusable while sending, so keyboard users keep their place
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    if (busy) return;
-    for (const f of [form.elements.name, form.elements.message]) {
-      f.value = f.value.trim();
-      if (!f.value) { say(f.id === 'name' ? 'Add your name, then send it again.' : 'Write a message, then send it again.', true, f); return; }
-    }
-    busy = true; send.setAttribute('aria-disabled', 'true'); send.textContent = 'Sending…'; say('');
-    try {
-      const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout?.(20000) });
-      const d = await r.json().catch(() => ({}));
-      if (r.ok && d.success) { form.reset(); say('Message sent. Thanks for getting in touch.'); }
-      else say(r.status === 429 ? 'Too many messages were sent just now. Wait a few minutes, then send it again.' : 'Your message wasn’t sent. Your text is still here, so try again in a few minutes.', true);
-    } catch { say('Your message may not have been sent. Check your connection, or try another network: some workplaces block the service that delivers it.', true); }
-    busy = false; send.removeAttribute('aria-disabled'); send.textContent = 'Send message';
-  });
-  document.getElementById('play').addEventListener('click', () => { v.play().catch(() => {}); });
-}
-</script>
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+#!/bin/sh
+# A push to main publishes the site, so check it first.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if [ -n "$(git status --porcelain)" ]; then echo "Uncommitted changes: commit or set them aside, so the check sees what will be published."; exit 1; fi
+for py in python3 python; do "$py" -c '' 2>/dev/null && exec "$py" check.py; done
+echo "Python 3 was not found, so the site was not checked."; exit 1
