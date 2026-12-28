@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sea State cyber range</title>
+<meta name="claude:search" content="Information page for Sea State, a cyber range for offshore wind. Visitors watch a one-minute film, see what the simulated wind farm includes, follow one scripted attack and the reset, and read about tabletop exercises. Night-to-day ocean scenes with app screenshots. A product landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sea State is a virtual offshore wind farm where teams practice cyberattacks, defense and recovery. In development.">
+<link rel="canonical" href="https://seastatecyber.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sea State">
+<meta property="og:title" content="Sea State: an offshore wind farm built to be attacked">
+<meta property="og:description" content="A virtual offshore wind farm where teams practice cyberattacks, defense and recovery. In development.">
+<meta property="og:url" content="https://seastatecyber.com/">
+<meta property="og:image" content="https://seastatecyber.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rows of lit offshore wind turbines at night under a glowing line showing the farm's power output">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04121f">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/IBMPlexSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Plex;font-weight:400;font-display:swap;src:url(fonts/IBMPlexSans-Regular.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:500;font-display:swap;src:url(fonts/IBMPlexSans-Medium.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:600;font-display:swap;src:url(fonts/IBMPlexSans-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Plex;font-weight:700;font-display:swap;src:url(fonts/IBMPlexSans-Bold.woff2) format("woff2")}
+@font-face{font-family:PlexMono;font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-Medium.woff2) format("woff2")}
+
+/* One palette for everyone: the page itself goes from night to day. */
+:root{
+  color-scheme:dark;
+  --night:#04121f; --deep:#0b1f33; --line:#24435f; --foam:#eaf1f6; --mist:#a9bccb;
+  --power:#9fdcff; --fault:#ff6b5e; --orange:#ff7a2e;
+  --paper:#fff; --ink:#0b1f33; --ink2:#3f566c; --rule:#cbd7e1;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night);color:var(--foam);font:17px/1.6 Plex,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0;padding:0}
+h1,h2{font-weight:700;line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,68px)}
+h2{font-size:clamp(31px,4.3vw,52px)}
+h3{font-size:21px;font-weight:600;line-height:1.3}
+p{max-width:62ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.25em}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding-block:clamp(64px,9vw,128px)}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--mist);margin-top:20px}
+figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--mist);max-width:70ch}
+.shot{border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.shot img{width:100%}
+
+/* hero */
+.hero{position:relative;min-height:min(92svh,900px);padding:0;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
+.hero>img{position:absolute;inset:auto 0 0;width:100%;height:92%;transform:translateY(13%);object-fit:cover;object-position:50% 0;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#04121f 6%,#04121f99 34%,#04121f00 56%,#04121f00 84%,#04121f)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding-block:22px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;text-decoration:none}
+.logo img{width:38px;height:38px}
+nav{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:16px;font-weight:500}
+nav a{text-decoration:none;padding-block:10px}
+nav a:hover{text-decoration:underline}
+.hero .say{padding-top:clamp(20px,4vh,44px)}
+.hero h1{max-width:21ch}
+.hero .lede{max-width:50ch;color:#d3e2ec}
+.play{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:50px;padding:0 24px 0 20px;border-radius:999px;background:var(--foam);color:var(--deep);font-weight:600;text-decoration:none}
+.play:hover{background:#fff}
+.play svg{width:14px;height:16px;fill:#c2410c}
+
+/* film */
+.film{padding-block:0 clamp(56px,7vw,96px)}
+.film video{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
+
+/* the farm */
+.farm{background:var(--deep)}
+.parts{margin-top:clamp(32px,4.5vw,60px);border-top:1px solid var(--line)}
+.parts>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:4px 32px;padding-block:20px;border-bottom:1px solid var(--line)}
+.parts dt{font-weight:600;font-size:19px;line-height:1.4}
+.parts dd{color:var(--mist)}
+.parts dd+dd{font:500 14px/1.7 PlexMono,ui-monospace,Menlo,monospace;color:var(--power);padding-top:2px}
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;align-items:start;margin-top:clamp(40px,5vw,72px)}
+
+/* the attack */
+.attack{position:relative;isolation:isolate;background:#020a12;padding-top:0}
+.scene{position:relative;height:clamp(240px,42vw,560px);overflow:hidden;margin-bottom:clamp(-150px,-9vw,-40px);z-index:-1}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--deep),#0b1f3300 22%,#020a1200 60%,#020a12)}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,72px);align-items:center}
+.cols p+p{margin-top:16px}
+.attack .body{margin-top:20px;color:var(--mist)}
+.bars{margin-block:clamp(48px,6vw,88px);display:grid;gap:26px}
+.bars div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:8px 20px}
+.bars span{font-size:18px}
+.bars b{font-size:clamp(30px,4.6vw,56px);line-height:1;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bars i{grid-column:1/-1;height:14px;border-radius:3px;background:var(--power)}
+.bars .lost b{color:var(--fault)} .bars .lost i{background:var(--fault);width:10.74%}
+.attack h3{margin-bottom:18px;font-size:clamp(22px,2.4vw,29px);max-width:46ch;line-height:1.2}
+
+/* the reset */
+.reset{position:relative;isolation:isolate;padding-top:0;background:#2a2531}
+.reset .scene{height:clamp(260px,46vw,620px);margin-bottom:clamp(-90px,-5vw,-24px)}
+.reset .scene img{object-position:50% 55%}
+.reset .scene::after{background:linear-gradient(#020a12,#020a1200 26%,#2a253100 66%,#2a2531)}
+.reset .lede{color:#e7e6ea;max-width:56ch}
+.reset figure{margin-top:clamp(32px,5vw,64px)}
+.reset figcaption{color:#e7e6ea}
+
+/* daylight */
+.day{color-scheme:light;background:var(--paper);color:var(--ink)}
+.day p,.day figcaption{color:var(--ink2)}
+.day .shot{box-shadow:0 0 0 1px var(--rule)}
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(32px,6vw,88px);margin-top:clamp(28px,4vw,52px)}
+.sides h3{padding-top:18px;border-top:2px solid var(--ink);margin-bottom:10px}
+.sides p+p{margin-top:12px}
+.table{margin-top:clamp(64px,9vw,120px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(28px,4vw,56px);align-items:center}
+.table h2{font-size:clamp(28px,3.2vw,40px)}
+.table p{margin-top:16px}
+.table div>figure{margin-top:28px}
+
+/* status */
+.status{position:relative;isolation:isolate;color:#fff;padding-block:clamp(72px,9vw,120px) 0;overflow:hidden;background:#24507c}
+.status>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
+.status::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#063052cc,#06305299 45%,#06305200 70%,#04121fd9)}
+.status p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:20px;max-width:54ch}
+footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px;line-height:1.55;color:#dbe6ee}
+.status footer p{font-size:14px;line-height:1.55;margin:0;max-width:96ch}
+
+@media(max-width:820px){
+  .cols,.pair,.table{grid-template-columns:minmax(0,1fr)}
+  .parts>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+  .sides{grid-template-columns:minmax(0,1fr)}
+  nav{gap:0 20px}
+  .hero>img{height:65%;transform:none;object-position:60% 0}
+  .wide{overflow-x:auto;border-radius:10px}.wide img{width:760px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <img src="assets/night.webp" alt="" width="1920" height="1080" fetchpriority="high">
+  <header class="wrap">
+    <a class="logo" href="#top" id="top"><img src="assets/icon.svg" alt="" width="38" height="38">Sea State</a>
+    <nav aria-label="Page sections"><a href="#farm">The farm</a><a href="#attack">An attack</a><a href="#practice">Practice</a><a href="#status">Status</a></nav>
+  </header>
+  <div class="wrap say">
+    <h1>An offshore wind farm built to be attacked</h1>
+    <p class="lede">Sea State is a virtual wind farm with real industrial protocols and modeled physics. Teams use it to practice attack, defense and recovery.</p>
+    <a class="play" href="#film" id="play"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8L0 16z"/></svg>Watch the one-minute film</a>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <figure class="wrap">
+    <video id="video" controls playsinline preload="metadata" poster="assets/film-poster.webp" src="assets/sea-state.mp4" aria-label="Sea State, a one-minute film with music and on-screen text"></video>
+    <figcaption>The sea and turbines are rendered for the film. The app screens are captured from Sea State.</figcaption>
+  </figure>
+</section>
+
+<section class="farm" id="farm">
+  <div class="wrap">
+    <h2>A whole wind farm, from the office network to the grid</h2>
+    <p class="lede">Each part has its own place on the network and speaks the protocols its real counterpart would. What happens to one part shows up in the others.</p>
+    <dl class="parts">
+      <div><dt>Turbines</dt><dd>Fifty of them. Some are modeled in depth, down to the controller program, rotor and blade pitch. The rest are lighter models that respond to wind and commands.</dd><dd>Modbus TCP, IEC 60870-5-104</dd></div>
+      <div><dt>Offshore substation</dt><dd>Gathers the turbines’ data and passes it, and the commands, between sea and shore.</dd><dd>Modbus TCP, IEC 60870-5-104, IEC 61850</dd></div>
+      <div><dt>Control center</dt><dd>SCADA screens, a data historian, an operator console, the plant controller and grid-connection protection.</dd><dd>IEC 60870-5-104, IEC 61850</dd></div>
+      <div><dt>Grid operator</dt><dd>Tells the farm how much power to deliver, and raises an alarm when the output doesn’t match.</dd><dd>Dispatch in megawatts</dd></div>
+      <div><dt>Corporate network</dt><dd>A Windows domain and the segmented path an intruder would have to cross from the office to the turbines.</dd><dd>Active Directory, DMZ, firewall</dd></div>
+      <div><dt>Manufacturer access</dt><dd>An optional turbine-maker site with its own remote connection into the farm.</dd><dd>Site-to-site tunnel</dd></div>
+    </dl>
+    <div class="pair">
+      <figure><div class="shot"><img src="assets/screen-overview.webp" width="1800" height="385" loading="lazy" alt="SCADA overview: link OK, 221.1 megawatts, 50 turbines online, protection normal"></div><figcaption>The control room’s overview on a healthy day: 50 turbines online.</figcaption></figure>
+      <figure><div class="shot"><img src="assets/screen-operator.webp" width="1702" height="656" loading="lazy" alt="Operator console with a card for each turbine showing its output, wind speed, and Stop and Reset buttons"></div><figcaption>The operator’s console. Every turbine has a Stop button, which is what an attacker wants too.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="attack" id="attack">
+  <div class="scene"><img src="assets/attack.webp" width="1920" height="1080" loading="lazy" alt="Turbines going dark in rows, red lights on their towers, as the farm’s power line turns red and falls"></div>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2>One connection.<br>45 stop commands.</h2>
+        <div class="body">
+          <p>This is one of the scripted attacks, run on the simulated farm. It opens a single connection to the server that manages the turbines and tells 45 of them to stop. All 45 confirmed in 0.11 seconds.</p>
+          <p>The technique is documented: the Industroyer malware used the same protocol against Ukraine’s grid in 2016 and 2022. Aiming it at a wind farm is our extrapolation, and Sea State labels it that way.</p>
+        </div>
+      </div>
+      <figure class="shot"><img src="assets/attack-terminal.webp" width="1610" height="890" loading="lazy" alt="Attacker’s terminal listing confirmed stop commands, ending with: 45 of 45 confirmed over one association in 0.11 seconds. The network address is covered."></figure>
+    </div>
+    <div class="bars">
+      <div><span>What the wind allowed</span><b>322.1 MW</b><i></i></div>
+      <div class="lost"><span>What the turbines made</span><b>34.6 MW</b><i></i></div>
+    </div>
+    <figure>
+      <h3>The operator’s screen still said the link was OK and protection was normal</h3>
+      <div class="shot"><img src="assets/attack-scada.webp" width="1800" height="385" loading="lazy" alt="SCADA overview during the attack: a green SCADA LINK OK banner and a green NORMAL protection tile beside 37.9 megawatts and 5 turbines online"></div>
+      <figcaption>Both green tiles are accurate, because neither one measures what went wrong. The clue is in the small numbers: 37.9 MW, 5 online.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="reset" id="reset">
+  <div class="scene"><img src="assets/dawn.webp" width="1920" height="1080" loading="lazy" alt="Sunrise over the farm, turbines lit and turning again, as the power line lifts from red back to blue"></div>
+  <div class="wrap">
+    <h2>One reset, and every turbine is back</h2>
+    <p class="lede">A reset returns the turbines, protection settings and setpoints to where they started. Teams can break the farm, study what happened, and go again from the same baseline.</p>
+    <figure><div class="shot wide"><img src="assets/reset-farm.webp" width="1800" height="513" loading="lazy" alt="Spectator view: 339.6 megawatts, 50 of 50 turbines generating, and an event feed listing turbines generating again"></div>
+    <figcaption>The spectator view once this attack was undone: 50 of 50 generating.</figcaption></figure>
+  </div>
+</section>
+
+<section class="day" id="practice">
+  <div class="wrap">
+    <h2>Practice on the network, or around the table</h2>
+    <div class="sides">
+      <div><h3>Attack it</h3><p>Red teams work the farm by hand from a foothold. For an audience, 15 scripted attack chains show what an incident would do to the plant, step by step.</p><p>Each chain is labeled by its evidence: documented, extrapolated from a real case, or plausible but never publicly observed.</p></div>
+      <div><h3>Defend it</h3><p>With monitoring turned on, defenders get what a real security team would have: network sensors, a SIEM and an asset inventory.</p><p>The detection rules aren’t written around the attacks. Some go unalerted, as they would on a real farm, and the report says which.</p></div>
+    </div>
+    <div class="table">
+      <figure><div class="shot"><img src="assets/tabletop-room.webp" width="1600" height="860" loading="lazy" alt="Room view of the Edge to turbine scenario: a phishing email on a workstation and repeated sign-in requests on a phone"></div><figcaption>What the room sees: a convincing email, then a burst of sign-in requests.</figcaption></figure>
+      <div>
+        <h2>There’s a tabletop mode, too</h2>
+        <p>Four facilitated scenarios for operations teams and executives, structured on CISA’s Tabletop Exercise Packages. The room works through the story, makes the calls, and leaves with a draft after-action report and improvement plan.</p>
+        <figure><div class="shot"><img src="assets/tabletop-report.webp" width="1300" height="506" loading="lazy" alt="After-action report table rating two objectives: one met, one partially met"></div><figcaption>What it takes home: each objective, rated.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="status" id="status">
+  <img src="assets/day.webp" alt="" width="1920" height="1080" loading="lazy">
+  <div class="wrap">
+    <h2>Sea State is still being built</h2>
+    <p>It isn’t open for demos yet. If you work in offshore wind, grid operations or industrial security and want to compare notes, reply to the LinkedIn post that brought you here.</p>
+    <footer><p>© 2026 Sea State. The wind farms it simulates are fictional. CISA and other names are used only to describe what Sea State models or draws on, and don’t imply affiliation or endorsement. This site counts visits with Cloudflare Web Analytics, which sets no cookies.</p></footer>
+  </div>
+</section>
+
+<script>
+{
+  const v = document.getElementById('video');
+  // Visit counter: Cloudflare Web Analytics, on the real site only. The token is public by design.
+  const token = 'cba69979a77148e7b27be47839631005';
+  if (/^(www\.)?seastatecyber\.com$/.test(location.hostname)) {
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.dataset.cfBeacon = JSON.stringify({ token });
+    document.head.append(s);
+  }
+  document.getElementById('play').addEventListener('click', () => { v.play().catch(() => {}); });
+}
+</script>
+</body>
+</html>
