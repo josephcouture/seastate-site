@@ -128,11 +128,25 @@ nav a:hover{text-decoration:underline}
 .status>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:-2}
 .status::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#063052cc,#06305299 45%,#06305200 70%,#04121fd9)}
 .status p{font-size:clamp(18px,1.7vw,21px);line-height:1.5;margin-top:20px;max-width:54ch}
+/* contact form */
+.reach{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px clamp(32px,6vw,88px);align-items:start}
+form{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(20px,2.6vw,32px);display:grid}
+form label{font-weight:600;font-size:16px;margin-bottom:6px}
+form input:not(.trap),form textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #6d8294;border-radius:6px;padding:10px 12px;margin-bottom:18px;width:100%}
+form textarea{resize:vertical;min-height:120px}
+form button{font:600 17px/1 Plex,system-ui,sans-serif;justify-self:start;min-height:50px;padding:0 26px;border:0;border-radius:999px;background:var(--ink);color:#fff;cursor:pointer}
+form button:hover{background:#17395a}
+form button:disabled{background:#5b7084;cursor:default}
+form .trap{display:none}
+.status form p{font-size:15px;line-height:1.5;margin-top:14px;color:var(--ink2)}
+.status form .said{font-size:17px;font-weight:600;color:var(--ink)}
+.status form .said:empty{display:none}
+.status form .said.bad{color:#b3261e}
 footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px;line-height:1.55;color:#dbe6ee}
 .status footer p{font-size:14px;line-height:1.55;margin:0;max-width:96ch}
 
 @media(max-width:820px){
-  .cols,.pair,.table{grid-template-columns:minmax(0,1fr)}
+  .cols,.pair,.table,.reach{grid-template-columns:minmax(0,1fr)}
   .parts>div{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
@@ -153,7 +167,7 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
 <header>
   <div class="wrap">
     <a class="logo" href="#top"><img src="assets/icon.svg" alt="" width="38" height="38"><span>Sea State</span></a>
-    <nav aria-label="Page sections"><a href="#farm">The farm</a><a href="#attack">An attack</a><a href="#practice">Practice</a><a href="#status">Status</a></nav>
+    <nav aria-label="Page sections"><a href="#farm">The farm</a><a href="#attack">An attack</a><a href="#practice">Practice</a><a href="#contact">Contact</a></nav>
   </div>
 </header>
 
@@ -245,11 +259,29 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
   </div>
 </section>
 
-<section class="status" id="status">
+<section class="status" id="contact">
   <img src="assets/day.webp" alt="" width="1920" height="1080" loading="lazy">
   <div class="wrap">
-    <h2>Sea State is still being built</h2>
-    <p>It isn’t open for demos yet. If you work in offshore wind, grid operations or industrial security and want to compare notes, reply to the LinkedIn post that brought you here.</p>
+    <div class="reach">
+      <div>
+        <h2>Sea State is still being built</h2>
+        <p>It isn’t open for demos yet. If you work in offshore wind, grid operations or industrial security and want to compare notes, send a message.</p>
+      </div>
+      <form id="form" action="https://api.web3forms.com/submit" method="post">
+        <input type="hidden" name="access_key" value="182ad010-7cf7-4d8a-b505-8757f7690d3c">
+        <input type="hidden" name="subject" value="Message from seastatecyber.com">
+        <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="name">Name</label>
+        <input id="name" name="name" autocomplete="name" maxlength="120" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" maxlength="5000" required></textarea>
+        <button>Send message</button>
+        <p class="said" id="said" role="status"></p>
+        <p class="note">Web3Forms delivers your message and keeps a copy, with your IP address.</p>
+      </form>
+    </div>
     <footer><p>© 2026 Sea State. The wind farms it simulates are fictional. CISA and other names are used only to describe what Sea State models or draws on, and don’t imply affiliation or endorsement. This site counts visits with Cloudflare Web Analytics, which sets no cookies.</p></footer>
   </div>
 </section>
@@ -266,6 +298,20 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
     s.dataset.cfBeacon = JSON.stringify({ token });
     document.head.append(s);
   }
+  // Contact form: Web3Forms emails the message on. Its key is public by design and only identifies the inbox.
+  const form = document.getElementById('form'), said = document.getElementById('said'), send = form.querySelector('button');
+  const say = (text, bad) => { said.textContent = text; said.classList.toggle('bad', !!bad); };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    send.disabled = true; send.textContent = 'Sending…'; say('');
+    try {
+      const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: AbortSignal.timeout(20000) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && d.success) { form.reset(); say('Message sent. Thanks for getting in touch.'); }
+      else say(r.status === 429 ? 'Too many messages were sent just now. Wait a few minutes, then send it again.' : 'Your message wasn’t sent. Your text is still here, so try again in a few minutes.', true);
+    } catch { say('Your message may not have been sent. Check your connection and try again.', true); }
+    send.disabled = false; send.textContent = 'Send message';
+  });
   document.getElementById('play').addEventListener('click', () => { v.play().catch(() => {}); });
 }
 </script>
