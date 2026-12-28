@@ -33,10 +33,10 @@
   color-scheme:dark;
   --night:#04121f; --deep:#0b1f33; --line:#24435f; --foam:#eaf1f6; --mist:#a9bccb;
   --power:#9fdcff; --fault:#ff6b5e; --orange:#ff7a2e;
-  --paper:#fff; --ink:#0b1f33; --ink2:#3f566c; --rule:#cbd7e1;
+  --bar:68px; --paper:#fff; --ink:#0b1f33; --ink2:#3f566c; --rule:#cbd7e1;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 body{margin:0;background:var(--night);color:var(--foam);font:17px/1.6 Plex,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,figure,dl,dd,ul{margin:0;padding:0}
@@ -58,13 +58,15 @@ figcaption{margin-top:12px;font-size:15px;line-height:1.5;color:var(--mist);max-
 .hero{position:relative;min-height:min(92svh,900px);padding:0;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}
 .hero>img{position:absolute;inset:auto 0 0;width:100%;height:92%;transform:translateY(13%);object-fit:cover;object-position:50% 0;z-index:-1}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#04121f 6%,#04121f99 34%,#04121f00 56%,#04121f00 84%,#04121f)}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;padding-block:22px}
+/* the bar stays in view; at the top of the page it blends into the night sky */
+header{position:fixed;inset:0 0 auto;z-index:10;background:var(--night);color:var(--foam)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;height:var(--bar)}
 .logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;text-decoration:none}
 .logo img{width:38px;height:38px}
-nav{display:flex;gap:4px 24px;flex-wrap:wrap;font-size:16px;font-weight:500}
-nav a{text-decoration:none;padding-block:10px}
+nav{display:flex;gap:24px;white-space:nowrap;font-size:16px;font-weight:500}
+nav a{text-decoration:none;padding-block:12px}
 nav a:hover{text-decoration:underline}
-.hero .say{padding-top:clamp(20px,4vh,44px)}
+.hero .say{padding-top:calc(var(--bar) + clamp(34px,5vh,58px))}
 .hero h1{max-width:21ch}
 .hero .lede{max-width:50ch;color:#d3e2ec}
 .play{display:inline-flex;align-items:center;gap:12px;margin-top:28px;min-height:50px;padding:0 24px 0 20px;border-radius:999px;background:var(--foam);color:var(--deep);font-weight:600;text-decoration:none}
@@ -135,7 +137,11 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
 }
 @media(max-width:600px){
   .sides{grid-template-columns:minmax(0,1fr)}
-  nav{gap:0 20px}
+  :root{--bar:58px}
+  header .wrap{gap:14px}
+  .logo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .logo img{width:32px;height:32px}
+  nav{gap:clamp(11px,4vw,20px);font-size:clamp(14px,4vw,16px)}
   .hero>img{height:65%;transform:none;object-position:60% 0}
   .wide{overflow-x:auto;border-radius:10px}.wide img{width:760px;max-width:none}
 }
@@ -144,12 +150,15 @@ footer{margin-top:clamp(200px,30vw,400px);padding-block:22px 28px;font-size:14px
 </head>
 <body>
 
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="assets/icon.svg" alt="" width="38" height="38"><span>Sea State</span></a>
+    <nav aria-label="Page sections"><a href="#farm">The farm</a><a href="#attack">An attack</a><a href="#practice">Practice</a><a href="#status">Status</a></nav>
+  </div>
+</header>
+
 <section class="hero">
   <img src="assets/night.webp" alt="" width="1920" height="1080" fetchpriority="high">
-  <header class="wrap">
-    <a class="logo" href="#top" id="top"><img src="assets/icon.svg" alt="" width="38" height="38">Sea State</a>
-    <nav aria-label="Page sections"><a href="#farm">The farm</a><a href="#attack">An attack</a><a href="#practice">Practice</a><a href="#status">Status</a></nav>
-  </header>
   <div class="wrap say">
     <h1>An offshore wind farm built to be attacked</h1>
     <p class="lede">Sea State is a virtual wind farm with real industrial protocols and modeled physics. Teams use it to practice attack, defense and recovery.</p>
